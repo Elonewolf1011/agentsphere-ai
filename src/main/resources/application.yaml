@@ -1,0 +1,61 @@
+server:
+  port: 8085
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: agentsphere-ai
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/agentsphere_db}
+    username: ${DB_USERNAME:agentsphere}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5s
+      connect-timeout: 5s
+      repositories:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+ollama:
+  base-url: http://localhost:11434
+  embedding-model: nomic-embed-text
+  chat-model: llama3.2:3b
+
+agentsphere:
+  matching:
+    threshold: 0.65
+    max-results: 50
+    rerank-threshold: 0.75
+    max-final-results: 5
+
+  security:
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-password: ${ADMIN_PASSWORD}
+
+  messaging:
+    publish-interval-ms: 2000
+    consume-interval-ms: 2000
+
+  webhook:
+    url: ${WEBHOOK_URL:http://127.0.0.1:8085/api/webhooks/receive}
+    secret: ${WEBHOOK_SECRET}
