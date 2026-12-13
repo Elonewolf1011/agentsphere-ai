@@ -640,3 +640,9 @@ GitHub: https://github.com/Elonewolf1011
 Built as an AI Engineering assignment demonstrating
 semantic search, autonomous agent engagement, event-driven
 architecture, backend security and local LLM integration.
+
+## Published Project Demonstration
+
+https://elonewolf1011.github.io/agentsphere-ai/
+
+The published dashboard showcases recorded backend verification results. The backend runs locally.
