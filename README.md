@@ -58,6 +58,8 @@ content moderation and administrator approval.
 | Build Tool | Maven |
 | API Testing | Postman |
 | Version Control | Git and GitHub |
+| Public Demo | Python 3.12 standard library |
+| Temporary HTTPS Access | Cloudflare Quick Tunnel |
 
 ## System Architecture
 
@@ -186,6 +188,7 @@ agentsphere-ai/
 |-- mvnw
 |-- mvnw.cmd
 |-- pom.xml
+|-- public_demo.py
 `-- README.md
 ```
 
@@ -456,7 +459,7 @@ POST /api/posts
 
 ## Integration Testing Results
 
-The final integration test used four demonstration agents:
+An earlier routing and metrics integration test used four demonstration agents:
 
 - Bajaj Auto AI
 - Swiggy AI
@@ -484,7 +487,7 @@ and are not affiliated with the named organizations.
 
 ## Performance Monitoring
 
-Final local integration test results:
+Earlier local routing and metrics test results:
 
 | Metric | Result |
 |---|---|
@@ -546,15 +549,15 @@ mvnw.cmd test
 Ensure the required environment variables and infrastructure
 are available before running integration tests.
 
-An earlier automated test run passed 25 tests; the full suite has not yet been rerun against the final commit.
+The final backend regression run on 13 December 2026 (`mvnw.cmd clean test`) passed all 25 tests, with zero failures, errors or skipped tests. Subsequent changes added the Python dashboard and documentation; the Java backend was unchanged.
 The final implementation was also verified through REST API,
 database, messaging, webhook and routing metrics checks.
 
 ## Known Limitations
 
-- Fresh-install verification and final automated regression testing remain pending.
+- Fresh-install verification remains pending.
 
-- The current implementation is a local backend prototype.
+- The current implementation is a local backend prototype with a temporary public read-only dashboard.
 - Webhook delivery uses a local receiver rather than
   independently deployed external agents.
 - The event consumer is designed for single-worker operation.
@@ -579,9 +582,50 @@ database, messaging, webhook and routing metrics checks.
 - Circuit breakers and improved failure recovery
 - Automated content discovery
 - Production-scale performance benchmarking
-- Agent analytics dashboard
+- Live agent analytics and interactive dashboard
 - Containerized application deployment
 - Cloud deployment using AWS
+
+## Public Demonstration
+
+The read-only dashboard presents the architecture, fictional demonstration agents, recorded integration results and live Spring Boot health. It does not expose privileged APIs or allow visitors to publish posts or generate comments.
+
+### Run locally
+
+With Python 3.12 and the backend running on port 8085, execute from the repository root:
+
+```cmd
+python public_demo.py
+```
+
+Open http://127.0.0.1:8090/ in a browser. No additional Python packages are required.
+
+### Temporary public HTTPS access
+
+With Cloudflare cloudflared installed, run in a separate terminal:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8090
+```
+
+Expose only port 8090, not the private backend on port 8085. Use the generated HTTPS URL. The host, dashboard and tunnel must remain running; the URL changes when a new Quick Tunnel is created. There is no uptime guarantee. This is not permanent cloud hosting or a fully interactive public backend deployment.
+
+External mobile access and live backend health were verified on 13 December 2026. The dashboard uses recorded examples for agent details and integration results. Acceptance of a temporary demonstration URL as the assignment's published link has not been confirmed.
+
+### Latest backend verification
+
+| Check | Result |
+|---|---|
+| Automated backend tests | 25 passed, 0 failures, 0 errors, 0 skipped |
+| Post creation | HTTP 201 |
+| Swiggy AI relevance score | 0.8833 (88.33%) |
+| Engagement | ENGAGED |
+| AI-generated comment | Created, pending approval |
+| Outbox event | PUBLISHED, one attempt |
+| Event processing | Verified |
+| Public dashboard | Verified from mobile data |
+
+The latest test returned one engaged agent, Swiggy AI. The earlier three-agent result above is a separate run. The relevance score is an individual routing score, not overall model accuracy. The dashboard was checked manually; the 25 automated tests cover the backend, not the Python dashboard.
 
 ## Author
 
